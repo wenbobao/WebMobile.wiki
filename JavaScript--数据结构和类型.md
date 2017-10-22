@@ -125,14 +125,67 @@ var re = /ab+c/;
 "one line \n another line"
 "John's cat"
 ```
+
+可以在字符串字面值上使用字符串对象的所有方法：
+```
+console.log("John's cat".length) 
+// 将打印字符串中的字符个数（包括空格） 
+// 结果为：10
+```
+
 1. 字符串插值 
 ```
 var name = "Bob", time = "today";
 `Hello ${name}, how are you ${time}?`
 ```
-2. 在字符串中使用特殊字符
+2. 多行字符串
+```
+// Multiline strings
+`In JavaScript this is
+ not legal.`
+```
+3. 除非有特别需要使用字符串对象，否则，你应当始终使用字符串字面值。
+4. 在字符串中使用特殊字符
 ```
 "one line \n another line"
 ```
 以下表格列举了JavaScript的字符串中使用的特殊字符。
 ![](http://owik45kut.bkt.clouddn.com/QQ20170919-141759@2x.png)
+
+5. 转义字符
+通过在引号前加上反斜线'\'，可以在字符串中插入引号，这就是引号转义。
+```
+var quote = "He read \"The Cremation of Sam McGee\" by R.W. Service.";
+console.log(quote);
+// 代码的运行结果为:
+He read "The Cremation of Sam McGee" by R.W. Service.
+```
+
+要在字符串中插入'\'字面值，必须转义反斜线。例如，要把文件路径 c:\temp 赋值给一个字符串，可以采用如下方式:
+```
+var home = "c:\\temp";
+```
+也可以在转行之前加上反斜线以转义换行，实际上就是一条语句拆成多行书写，这样反斜线和换行都不会出现在字符串的值中。
+```
+var str = "this string \
+is broken \
+across multiple\
+lines."
+console.log(str);   // this string is broken across multiplelines.
+```
+Javascript没有“heredoc”语法，但可以用行末的换行符转义和转义的换行来近似实现 
+```
+var poem = 
+"Roses are red,\n\
+Violets are blue.\n\
+Sugar is sweet,\n\
+and so is foo."
+```
+ECMAScript 2015 增加了一种新的字面量，叫做模板字面量 template literals。它包含一些新特征，包括了多行字符串！
+```
+var poem =
+`Roses are red,
+Violets are blue.
+Sugar is sweet,
+and so is foo.`
+```
