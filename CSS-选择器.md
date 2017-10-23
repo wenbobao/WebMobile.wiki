@@ -15,16 +15,19 @@ color:red;
 ### class 选择器
 class选择器用于描述一组元素的样式，class选择器可以在多个元素中使用。
 CSS中`class` 选择器以`.`来定义。在以下的例子中，所有拥有 center 类的 HTML 元素均为居中。
+
 ```
 .center {text-align:center;}
 ```
 直接制定特定HTML元素使用class。
+
 ```
 p.center {text-align:center;}
 ```
 
 ### 通用选择器（Universal selector）
 通用选择器允许选择一个页面中的所有元素。在大型网页使用它对性能有明显的影响：网页显示比预期要慢，一般情况下不要使用它。
+ 
 ```
 * {
   padding: 5px;
@@ -178,6 +181,7 @@ h2 ~ p {
 
 ### 伪类
 一个CSS伪类是一个以冒号(`:`)作为前缀的关键字，当你希望样式在特定的状态下才被呈现到指定的元素时，你可以往元素的选择器后面加上对应的伪类。
+
 ```
 <a href="https://developer.mozilla.org/" target="_blank">Mozilla Developer Network</a>
 ```
@@ -229,3 +233,125 @@ a:focus {
   content: '⤴';
 }
 ```
+
+## 组合器和多个选择器
+
+### 组合器
+一次使用一个选择器是很有用的，但在某些情况下却可能效率低下。将它们组合在一起，可以使 CSS选择器变得更加有用。
+
+| Combinators | 详解 |
+| :-- | :-- | 
+|A,B | 匹配满足A（和/或）B的任意元素 |
+|A B | 匹配任意元素，满足条件：B是A的后代结点（B是A的子节点，或者A的子节点的子节点） | 
+|A > B | 匹配任意元素，满足条件：B是A的直接子节点 | 
+|A + B | 匹配任意元素，满足条件：B是A的下一个兄弟节点（AB有相同的父结点，并且B紧跟在A的后面） | 
+|A ~ B | 匹配任意元素，满足条件：B是A之后的兄弟节点中的任意一个（AB有相同的父节点，B在A之后，但不一定是紧挨着A） |  
+
+```
+<table lang="en-US" class="with-currency">
+  <thead>
+    <tr>
+      <th scope="col">Product</th>
+      <th scope="col">Qty.</th>
+      <th scope="col">Price</th>
+    </tr>
+  </thead>
+  <tfoot>
+    <tr>
+      <th colspan="2" scope="row">Total:</th>
+      <td>148.55</td>
+    </tr>
+  </tfoot>
+  <tbody>
+    <tr>
+      <td>Lawnchair</td>
+      <td>1</td>
+      <td>137.00</td>
+    </tr>
+    <tr>
+      <td>Marshmallow rice bar</td>
+      <td>2</td>
+      <td>1.10</td>
+    </tr>
+    <tr>
+      <td>Book</td>
+      <td>1</td>
+      <td>10.45</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+```
+/* table元素 */
+table {
+  font: 1em sans-serif;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* table 元素中的所有 td，th 元素*/
+table td, table th {
+  border : 1px solid black;
+  padding: 0.5em 0.5em 0.4em;
+}
+
+/* table 元素下的 thead 元素下的 th元素*/
+table thead th {
+  color: white;
+  background: black;
+}
+
+/* All <td>s preceded by another <td>,
+   within a <tbody>, within a <table> */
+table tbody td + td {
+  text-align: center;
+}
+
+/* All <td>s that are a last child,
+   within a <tbody>, within a <table> */
+table tbody td:last-child {
+  text-align: right
+}
+
+/* All <th>s, within a <tfoot>s, within a <table> */
+table tfoot th {
+  text-align: right;
+  border-top-width: 5px;
+  border-left: none;
+  border-bottom: none;
+}
+
+/* All <td>s preceded by a <th>, within a <table> */
+table th + td {
+  text-align: right;
+  border-top-width: 5px;
+  color: white;
+  background: black;
+}
+
+/* All pseudo-elements "before" <td>s that are a last child,
+   appearing within elements with a class of "with-currency" that
+   also have an attribute "lang" with the value "en-US" */
+.with-currency[lang="en-US"] td:last-child::before {
+  content: '$';
+}
+
+/* All pseudo-elements "after" <td>s that are a last child,
+   appearing within elements with the class "with-currency" that
+   also have an attribute "lang" with the value "fr" */
+.with-currency[lang="fr"] td:last-child::after {
+  content: ' €';
+}
+```
+
+### 同一规则集上的多个选择器
+
+书写多个选择器，为了让相同规则集一次性作用于多组被选择的元素，你可以用逗号来隔开
+
+```
+h1, h2, h3, h4, h5, h6 {
+  font-family: helvetica, 'sans serif';
+}
+```
+
