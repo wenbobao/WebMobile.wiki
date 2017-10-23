@@ -127,3 +127,82 @@ h2 ~ p {
 ### 子串值属性选择器
 
 这种情况的属性选择器也被称为“伪正则选择器”，因为它们提供类似 regular expression 的灵活匹配方式，（但请注意，这些选择器并不是真正的正则表达式）：
+
+* [attr|=val] : 选择attr属性的值以val（包括val）或val-开头的元素（-用来处理语言编码）。
+* [attr^=val] : 选择attr属性的值以val开头（包括val）的元素。
+* [attr$=val] : 选择attr属性的值以val结尾（包括val）的元素。
+* [attr*=val] : 选择attr属性的值中包含字符串val的元素。
+
+```
+我的食谱配料: <i lang="fr-FR">Poulet basquaise</i>
+<ul>
+  <li data-quantity="1kg" data-vegetable>Tomatoes</li>
+  <li data-quantity="3" data-vegetable>Onions</li>
+  <li data-quantity="3" data-vegetable>Garlic</li>
+  <li data-quantity="700g" data-vegetable="not spicy like chili">Red pepper</li>
+  <li data-quantity="2kg" data-meat>Chicken</li>
+  <li data-quantity="optional 150g" data-meat>Bacon bits</li>
+  <li data-quantity="optional 10ml" data-vegetable="liquid">Olive oil</li>
+  <li data-quantity="25cl" data-vegetable="liquid">White wine</li>
+</ul>
+```
+```
+/* 语言选择的经典用法 */
+[lang|=fr] {
+  font-weight: bold;
+}
+
+/* 
+    具有"data-vegetable"属性含有值"not spicy"的所有元素,都变回绿色
+*/
+[data-vegetable*="not spicy"] {
+  color: green;
+}
+
+/* 
+   具有"data-quantity"属性其值以"kg"结尾的所有元素*/
+[data-quantity$="kg"] {
+  font-weight: bold;
+}
+
+/* 
+   具有属性"data-quantity"其值以"optional"开头的所有元素 
+*/
+[data-quantity^="optional"] {
+  opacity: 0.5;
+}
+```
+
+## 伪选择器
+不选择实际元素，而是元素的某些部分，或仅在某些上下文中的元素。
+
+### 伪类
+一个CSS伪类是一个以冒号(`:`)作为前缀的关键字，当你希望样式在特定的状态下才被呈现到指定的元素时，你可以往元素的选择器后面加上对应的伪类。
+```
+<a href="https://developer.mozilla.org/" target="_blank">Mozilla Developer Network</a>
+```
+```
+/* These styles will style our link
+   in all states */
+a {
+  color: blue;
+  font-weight: bold;
+}
+
+/* We want visited links to be the same color
+   as non visited links */
+a:visited {
+  color: blue;
+}
+
+/* We highlight the link when it is
+   hovered (mouse), activated
+   or focused (keyboard) */
+a:hover,
+a:active,
+a:focus {
+  color: darkred;
+  text-decoration: none;
+}
+```
+
